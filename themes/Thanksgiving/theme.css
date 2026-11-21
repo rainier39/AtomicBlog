@@ -1,0 +1,27 @@
+@import url("../Light/theme.css");
+
+html {
+ background: url("leaves.jpg") no-repeat;
+ background-size: cover;
+}
+
+a {
+ color: saddlebrown;
+}
+a:hover {
+ color: sienna;
+}
+
+/* Header */
+header {
+ background: #8c6a2a;
+}
+/* Buttons */
+.button, .tag {
+ background: saddlebrown;
+ color: white;
+}
+.button:hover, .tag:hover {
+ background: sienna;
+ color: white;
+}
