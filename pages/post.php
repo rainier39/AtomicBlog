@@ -606,16 +606,25 @@ if ($displayPost) {
     if ((($id == $p["account"]) and checkPerm(PERM_DELETE_POST))
     or (checkPerm(PERM_MOD_DELETE_POST) and checkOutrank($id, $p["account"]))) {
         $postvars["postbuttons"] .= 
-            "<form method='post' onsubmit='return confirm(\"[[ post.confirmdelete ]]\");'><input type='hidden' name='csrf_token' value='" . $_SESSION["csrf_token"] . "'><input type='submit' class='button postButton' name='delete' value='[[ global.delete ]]'></form>";
+            "<form method='post' onsubmit='return confirm(\"[[ post.confirmdelete ]]\");'>
+             <input type='hidden' name='csrf_token' value='" . $_SESSION["csrf_token"] . "'>
+             <input type='submit' class='button postButton' name='delete' value='[[ global.delete ]]'>
+            </form>";
     }
     if ((($id == $p["account"]) and checkPerm(PERM_STAR_POST))
     or (checkPerm(PERM_MOD_STAR_POST) and checkOutrank($id, $p["account"]))) {
         $postvars["postbuttons"] .=
-            "<form method='post'><input type='hidden' name='csrf_token' value='" . $_SESSION["csrf_token"] . "'><input type='submit' class='button postButton' name='toggleStar' value='" . (($p["starred"] == "1") ? "[[ post.unstar ]]" : "[[ post.star ]]") . "' onclick='history.pushState(\"\", document.title, window.location.pathname)'></form>";
+            "<form method='post' action='" . makeURL("post/{$p["id"]}") . "'>
+             <input type='hidden' name='csrf_token' value='" . $_SESSION["csrf_token"] . "'>
+             <input type='submit' class='button postButton' name='toggleStar' value='" . (($p["starred"] == "1") ? "[[ post.unstar ]]" : "[[ post.star ]]") . "' onclick='history.pushState(\"\", document.title, window.location.pathname)'>
+            </form>";
     }
     if (($id == $p["account"]) and checkPerm(PERM_NEW_POST)) {
         $postvars["postbuttons"] .=
-            "<form method='post'><input type='hidden' name='csrf_token' value='" . $_SESSION["csrf_token"] . "'><input type='submit' class='button postButton' name='togglePublished' value='" . (($p["published"] == "1") ? "[[ post.unpublish ]]" : "[[ publish ]]") . "' onclick='history.pushState(\"\", document.title, window.location.pathname)'></form>";
+            "<form method='post' action='" . makeURL("post/{$p["id"]}") . "'>
+             <input type='hidden' name='csrf_token' value='" . $_SESSION["csrf_token"] . "'>
+             <input type='submit' class='button postButton' name='togglePublished' value='" . (($p["published"] == "1") ? "[[ post.unpublish ]]" : "[[ post.publish ]]") . "' onclick='history.pushState(\"\", document.title, window.location.pathname)'>
+            </form>";
     }
     if ((($id == $p["account"]) and checkPerm(PERM_UPLOAD))
     or (checkPerm(PERM_MOD_UPLOAD) and checkOutrank($id, $p["account"]))) {
@@ -662,7 +671,8 @@ if ($displayPost) {
              "email" => $_POST["email"] ?? "",
              "emailRequired" => ($_SESSION["logged_in"] ?? false) ? "disabled" : "",
              "max" => $config["commentMaxLength"],
-             "content" => $_POST["content"] ?? ""
+             "content" => $_POST["content"] ?? "",
+             "posturl" => makeURL("post/{$p["id"]}")
             );
             $postvars["commentForm"] = render_template("postCommentForm.html", $commentformvars, false);
         }

@@ -1,5 +1,6 @@
+<!-- pages/post.php -->
    <h3>[[ post.newcomment ]]</h3>
-   <form method='post' class='form'>
+   <form method='post' class='form' action='{{ posturl }}'>
     <input type='hidden' name='csrf_token' value='{{ token }}'>
     <label for='email'>[[ global.email: ]]</label>
     <input type='text' name='email' id='email' maxlength='64' value='{{{ email }}}'{{ emailRequired }}>
