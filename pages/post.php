@@ -368,7 +368,7 @@ elseif (($url[2] ?? "") == "edit") {
              "content" => $_POST["content"] ?? $p["content"]
             );
             
-            $scripts[] = "<script>const previewendpoint = '" . makeURL("api/preview-ajax.php") . "';</script>";
+            $scripts[] = "<script>const previewendpoint = '" . makeURL("api/preview-ajax.php", true) . "';</script>";
             $scripts[] = "<script src='" . makeURL("javascript/preview.js", true) . "' async></script>";
             
             render_page("postEdit.html", $posteditvars, $title);
@@ -531,7 +531,7 @@ elseif (($url[2] ?? "") == "uploads") {
                 $ut = time();
             }
             $tileVars = array(
-             "uploadlink" => makeURL("images/{$icon}") . "?{$ut}",
+             "uploadlink" => makeURL("images/{$icon}", true) . "?{$ut}",
              "token" => $_SESSION["csrf_token"],
              "uploadname" => $icon,
              "name" => "Icon",
@@ -550,7 +550,7 @@ elseif (($url[2] ?? "") == "uploads") {
                 $ut = time();
             }
             $tileVars = array(
-             "uploadlink" => makeURL("images/{$attachment}") . "?{$ut}",
+             "uploadlink" => makeURL("images/{$attachment}", true) . "?{$ut}",
              "token" => $_SESSION["csrf_token"],
              "uploadname" => $attachment,
              "name" => "Attachment",
@@ -647,7 +647,7 @@ if ($displayPost) {
             $ut = time();
         }
         $postvars["icon"] = "<p>
-         <img src='" . makeURL("images/{$icon}") . "?{$ut}' class='pIcon'>
+         <img src='" . makeURL("images/{$icon}", true) . "?{$ut}' class='pIcon'>
         </p>";
     }
     foreach ($tags as $tag) {

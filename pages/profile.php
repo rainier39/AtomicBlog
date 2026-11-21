@@ -92,7 +92,7 @@ if (count($avatars) > 0) {
     else {
         $ut = time();
     }
-    $avatar = "<img src='" . makeURL("images/" . $avatars[0]) . "?{$ut}'>";
+    $avatar = "<img src='" . makeURL("images/{$avatars[0]}", true) . "?{$ut}'>";
 }
 
 $profilevars = array(

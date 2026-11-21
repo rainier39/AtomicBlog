@@ -63,11 +63,13 @@ function flushConfig() {
 function displayPost($p) {
     global $db, $uploads, $config;
     
-    $postTilevars = array("url" => makeURL("post/" . $p["id"]),
-    "image" => "",
-    "title" => $p["title"],
-    "author" => lang("global.nobody"),
-    "classes" => "");
+    $postTilevars = array(
+     "url" => makeURL("post/" . $p["id"]),
+     "image" => "",
+     "title" => $p["title"],
+     "author" => lang("global.nobody"),
+     "classes" => ""
+    );
     
     if ($p["starred"]) {
         $postTilevars["classes"] = " postTileStarred";
@@ -87,12 +89,12 @@ function displayPost($p) {
         else {
             $ut = time();
         }
-        $postTilevars["image"] = "<img src='" . makeURL("images/{$icon}") . "?{$ut}'>";
+        $postTilevars["image"] = "<img src='" . makeURL("images/{$icon}", true) . "?{$ut}'>";
     }
     // Otherwise display a default icon.
     else {
         if (is_file("themes/{$config["theme"]}/default-icon.webp")) {
-            $postTilevars["image"] = "<img src='" . makeURL("themes/{$config["theme"]}/default-icon.webp") . "'>";
+            $postTilevars["image"] = "<img src='" . makeURL("themes/{$config["theme"]}/default-icon.webp", true) . "'>";
         }
     }
 

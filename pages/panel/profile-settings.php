@@ -176,7 +176,7 @@ foreach ($avatars as $avatar) {
         $ut = time();
     }
     $tileVars = array(
-     "uploadlink" => makeURL("images/{$avatar}") . "?{$ut}",
+     "uploadlink" => makeURL("images/{$avatar}", true) . "?{$ut}",
      "token" => $_SESSION["csrf_token"],
      "uploadname" => $avatar,
      "name" => "Avatar",
