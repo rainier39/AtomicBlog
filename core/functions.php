@@ -677,11 +677,6 @@ function unparseTags($tags) {
     return implode(",", $tags);
 }
 
-// Make sure a number is within a specified range.
-function clamp($number, $min, $max) {
-    return max($min, min($max, $number));
-}
-
 // TODO: make sure this function is being used in a secure manner.
 function sendEmail($address, $subject, $message) {
     // If there are already CRLFs change them so we don't end up duplicating the CR's.
@@ -935,6 +930,15 @@ if (!function_exists("str_contains")) {
         else {
             return false;
         }
+    }
+}
+
+// --- PHP 7.*, 8.* < 8.6.0 Compatibility ---
+// This function was added in PHP 8.6.0, I had defined my own previously so I had to put it here.
+if (!function_exists("clamp")) {
+    // Make sure a value is within a specified range.
+    function clamp($value, $min, $max) {
+        return max($min, min($max, $value));
     }
 }
 
