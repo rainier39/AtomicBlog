@@ -89,7 +89,7 @@ $newpostvars = array(
  "unpublished" => (isset($_POST["unpublished"]) ? " checked" : "")
 );
 
-$scripts[] = "<script>const previewendpoint = '" . makeURL("api/preview-ajax.php") . "';</script>";
+$scripts[] = "<script>const previewendpoint = '" . makeURL("api/preview-ajax.php", true) . "';</script>";
 $scripts[] = "<script src='" . makeURL("javascript/preview.js", true) . "' async></script>";
 
 render_page("panel/newpost.html", $newpostvars, $title);
