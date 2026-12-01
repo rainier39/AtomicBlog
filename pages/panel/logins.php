@@ -51,12 +51,6 @@ $offset = ($page - 1) * $itemsPerPage;
 $attempts = preparedQuery("SELECT `logtype`, `ip`, `useragent`, `timestamp` FROM `logs` WHERE (`logtype`='login_fail' OR `logtype`='login_success') AND `targetid`=? ORDER BY `timestamp` DESC LIMIT ? OFFSET ?", array($_SESSION["id"], $itemsPerPage, $offset));
 
 while ($a = $attempts->fetch_assoc()) {
-    if ($a["logtype"] == "login_success") {
-        $type = "<span class='loginSuccess'>Successful login</span>";
-    }
-    else {
-        $type = "<span class='loginFail'>Failed login</span>";
-    }
     $date = date(lang("date.date"), $a["timestamp"]);
     $time = date(lang("date.time"), $a["timestamp"]);
     // Admins get to see IPs.
@@ -69,12 +63,18 @@ while ($a = $attempts->fetch_assoc()) {
     }
     $ua = parseUserAgent($a["useragent"]);
     $ua = "<span class='date' title='" . htmlspecialchars($a["useragent"]) . "'>{$ua["os"]}, {$ua["browser"]}</span>";
-    $loginsVars["logins"] .= "<div class='logEntry'>$type <b>on</b> <small>$date</small> <b>at</b> <small>$time</small> <b>from</b> $ip, $ua</div>";
+    $username = lang("panel.logs.you");
+    if ($a["logtype"] == "login_success") {
+        $loginsVars["logins"] .= "<div class='logEntry'>" . lang("panel.logs.loginsuccess", array($username, $date, $time, $ip, $ua)) . "</div>";
+    }
+    else {
+        $loginsVars["logins"] .= "<div class='logEntry'>" . lang("panel.logs.loginfail", array($username, $date, $time, $ip, $ua)) . "</div>";
+    }
 }
 
 // If there are no login attempts.
 if ($loginsVars["logins"] == "") {
-    $loginsVars["logins"] = info("No logins to display.");
+    $loginsVars["logins"] = info("info.nologs");
 }
 
 // Generate the pagination.

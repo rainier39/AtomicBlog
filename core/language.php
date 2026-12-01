@@ -89,7 +89,17 @@ function lang($identifier, $arg="") {
     }
     elseif (array_key_exists($identifier, $lang)) {
         if (str_contains($lang[$identifier], "%s")) {
-            return str_replace("%s", $arg, $lang[$identifier]);
+            if (!is_array($arg)) {
+                return str_replace("%s", $arg, $lang[$identifier]);
+            }
+            else {
+                foreach ($arg as $a) {
+                    $pos = strpos($lang[$identifier], "%s");
+                    if ($pos !== false) {
+                        $lang[$identifier] = substr_replace($lang[$identifier], $a, $pos, 2);
+                    }
+                }
+            }
         }
         else {
             return $lang[$identifier];
@@ -99,9 +109,8 @@ function lang($identifier, $arg="") {
     elseif ($identifier == "code") {
         return "";
     }
-    else {
-        return $identifier;
-    }
+    // Final fallthrough/else.
+    return $lang[$identifier];
 }
 
 ?>

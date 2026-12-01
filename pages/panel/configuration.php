@@ -116,7 +116,7 @@ foreach ($modes as $m) {
     else {
         $s = "";
     }
-    $registerHTML .= "<option value='$m'$s>$m</option>";
+    $registerHTML .= "<option value='$m'$s>" . lang("panel.configureblog.{$m}") . "</option>";
 }
 
 // Userlist stuff.
@@ -136,7 +136,7 @@ foreach ($userlistmodes as $m) {
     else {
         $s = "";
     }
-    $userlistHTML .= "<option value='$m'$s>$m</option>";
+    $userlistHTML .= "<option value='$m'$s>" . lang("panel.configureblog.{$m}") . "</option>";
 }
 
 // Handle requests.
@@ -458,7 +458,7 @@ if (validateCSRFToken()) {
     // Display a message if we changed the config.
     if ($changes > 0) {
         flushConfig();
-        $messages[] = success("Successfully updated the blog configuration.");
+        $messages[] = success("success.configureblog");
         // Log the event.
         preparedQuery("INSERT INTO `logs` (`logtype`, `perpid`, `ip`, `useragent`, `timestamp`) VALUES ('panel_blogconfig', ?, ?, ?, ?)", array($_SESSION["id"], $_SERVER["REMOTE_ADDR"], substr($_SERVER["HTTP_USER_AGENT"], 0, 256), time()));
     }
